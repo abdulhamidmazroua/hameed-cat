@@ -21,11 +21,9 @@ int main(int argc, char **argv){
 	while((opt = getopt(argc, argv, "bs")) != -1) {
 		switch(opt) {
 			case 'b':
-				printf("Option -b for numbering the non-empty lines is activated\n");
 				numbered_flag = true;
 				break;
 			case 's':
-				printf("Option -s for squeezing the consecutive empty lines is activated\n");
 				squeeze_flag = true;
 				break;
 			case '?':
@@ -60,17 +58,15 @@ int main(int argc, char **argv){
 			}
 		} else {
 			if (numbered_flag) {
-				printf("\t%d  %s", line_number++, line);  // line already contains newline
+				printf("%6d\t%s", line_number++, line);  // line already contains newline
 				isPrevEmpty = false;
 			} else {
-				printf("\t%s", line);  // line already contains newline
+				printf("%s", line);  // line already contains newline
 				isPrevEmpty = false;
 			}
 		}
 	}
-	
-	printf("\nEnd of the file\n");
-	
+		
 	// Clean up
 	free(line);
 	fclose(file);
